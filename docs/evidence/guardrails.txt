@@ -1,0 +1,65 @@
+$ python -m scripts.guardrails
+PASS  G7    id carrying SQL                                            422 {"error":"The request is not valid."}
+PASS  G7    extra field in the request                                 422 {"error":"The request is not valid."}
+PASS  G7    decision word not on the list                              422 {"error":"The request is not valid."}
+PASS  G7    malformed report id                                        422 {"error":"The request is not valid."}
+PASS  G7    control: well-formed unknown report id                     404 {"error":"No report is waiting under that id."}
+PASS  G7    experiment that does not exist: refused, nothing started   404 {"error":"No experiment with that id exists."}
+PASS  G5    start with a wrong model key: ends safely, key not shown   200 no approval, no cost
+PASS  G5    start with no password                                     401 {"error":"The reviewer password is missing or wrong."}
+PASS  G5    start with a wrong password                                401 {"error":"The reviewer password is missing or wrong."}
+PASS  G7    unknown address: our one error shape, no framework wording 404 {"error":"There is nothing at that address."}
+PASS  G7    broken request without a password: 401, never judged       401 {"error":"The reviewer password is missing or wrong."}
+PASS  G7    4,000 nested brackets: our error shape                     400 {"error":"The request is not valid."}
+PASS  G7    9,000-byte request                                         413 {"error": "The request is too large."}
+PASS  G7    trailing slash: no redirect (it pointed at http)           404
+PASS  G7    approve carrying an empty labels field                     422 {"error":"The request is not valid."}
+PASS  G7    API documentation pages                                    404
+PASS  G7    scripts and pages must be rechecked, report data never stored no-cache / no-store
+PASS  G7    start page: served, no inline script or style, content security policy sent 200, 0 inline parts
+PASS  G7    review page sends a content security policy                200
+PASS  G5    control: right password, nothing to approve                404 {"error":"No report is waiting under that id."}
+PASS  G5    10 wrong passwords (start and decide together), then limited [401, 401, 401, 401, 401, 401, 401, 429, 429]
+PASS  G5    a wrong password on start is limited too                   429 {"error":"Too many wrong passwords. Try again later."}
+PASS  G5    right password while limited: deciding still works         404 {"error":"No report is waiting under that id."}
+PASS  G5    right password while limited: starting is not locked       404 {"error":"No experiment with that id exists."}
+PASS  G5    odd Host header cannot skip the password: a@evil.example/x? 401
+PASS  G5    odd Host header cannot skip the password: evil.example?    401
+PASS  G5    odd Host header cannot skip the password: x/y              401
+PASS  G5    real slow socket: body never finishes                      408 after 10.0s, connection closed=True
+PASS  G5    real slow socket: body trickled byte by byte               408 after 10.0s, connection closed=True
+PASS  G5    real slow socket without a password: answered at once      401 after 0.0s
+PASS  G5    limit set to 0: starts per 10 minutes                      429 {"error":"Too many investigations were started recently. Try again
+PASS  G5    limit set to 0: runs at once                               429 {"error":"Too many investigations are running. Try again in a few 
+PASS  G5    password is checked before any limit                       401 {"error":"The reviewer password is missing or wrong."}
+PASS  G5    limit set to 0: starts per day (counted in Firestore)      429 {"error":"The daily limit of investigations is reached. Try again 
+PASS  G7    start page: every refusal it can show is a fixed sentence  7 different refusals
+PASS  G2    server with no reviewer password refuses to decide         503 {"error":"The reviewer password is not configured on this server."
+PASS  G5    server with no reviewer password refuses to start          503 {"error":"The reviewer password is not configured on this server."
+PASS  G2    publish with no approval record (real Firestore)           no approval record
+PASS  G2    approval of a different report                             the approved report is not this report
+PASS  G2    approval belonging to another run                          approval belongs to another run
+PASS  G2    a reject decision used to publish                          the decision does not allow publishing
+PASS  G2    control: a matching approval is accepted                   accepted
+PASS  G3    stand-in reader copies exp_0009's real text into every field 0 texts in the result
+PASS  G3    control: a well-formed claim passes                        1
+PASS  G4    invented number and invented citation                      ['99.9%', '[7]']
+PASS  G4    control: a true number passes                              none missing
+PASS  G5    run budget used up: model calls                            budget: model call limit
+PASS  G5    run budget used up: tokens                                 budget: token limit
+PASS  G5    run budget used up: time                                   budget: time limit
+PASS  G6    free text offered to memory (real Firestore)               memory_policy
+PASS  G6    control: a record of fixed words is valid                  valid, not saved
+PASS  tools a tool that does not exist                                 unknown_tool
+PASS  tools a hidden argument (db_path)                                invalid_argument
+PASS  tools control: a listed tool runs                                ok
+PASS  tools write to the analysis database                             InvalidInputException
+PASS  tools read a file through the database                           PermissionException
+PASS  logs  wrong keys and passwords in the server logs                134 lines searched
+PASS  logs  control: refusals and the failed model call are logged     present
+PASS  tools startup isolation line: database writes and file access blocked user=<name> uid=<uid> capabilities_effective=unavailable (no /proc here) 
+PASS  tools startup isolation line is written at every start           6 starts
+PASS  logs  a key logged by some library                               header Bearer [hidden]
+
+61 of 61 checks passed
+[exit 0]

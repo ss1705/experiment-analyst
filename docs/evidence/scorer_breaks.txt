@@ -1,0 +1,3 @@
+restored evals.score_check: 27 of 27 checks passed (exit 0)
+restored evals.run_check: 35 of 35 checks passed (exit 0)
+52 breaks, 52 caught

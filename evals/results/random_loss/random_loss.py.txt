@@ -1,0 +1,39 @@
+"""Free: lose 30% of the new design's events at random on each healthy reported experiment (scratch copy), run the four checks and the headline."""
+import json, shutil, sys, collections
+from pathlib import Path
+sys.path.insert(0, ".")
+import duckdb
+from src import config
+from src.tools import run_tool
+copy = Path("spikes/random_loss.duckdb"); shutil.copy(config.DB_PATH, copy)
+truth = json.load(open("evals/ground_truth.json"))
+ids = sorted(e for e, v in truth.items() if v["set"] == "reported" and v["labels"] == ["genuine"])
+def headline(e): return run_tool("effect_estimate", {"exp_id": e})["numbers"]
+config.DB_PATH = Path("data/experiments.duckdb"); before = {e: headline(e)["conclusion"] for e in ids}
+con = duckdb.connect(str(copy))
+con.execute("delete from events where hash(event_id) % 10 < 3 and (user_id) in (select user_id from assignments where arm='treatment' and exp_id = events.exp_id) and exp_id in (select unnest(?))", [ids])
+con.close(); config.DB_PATH = copy
+tally = collections.Counter()
+for e in ids:
+    flags = {t: run_tool(t, {"exp_id": e})["flags"] for t in ("srm_check", "logging_check", "segment_breakdown", "novelty_check")}
+    after = headline(e)["conclusion"]; flagged = [t for t, f in flags.items() if any(x in f for x in ("srm_detected", "logging_anomaly", "simpson_detected", "novelty_detected"))]
+    tally[(before[e], "->", after, "flagged" if flagged else "nothing flagged")] += 1
+    print(e, before[e], "->", after, "| problem flags:", flagged or "none")
+for k, v in tally.items(): print(v, " ".join(k))
+# The whole graph with the free stand-in model (every flag accepted), to read the verdict the rules
+# give: first as built, then with the unmeasured-event check kept from raising its flag.
+from evals import harness, selection
+from evals.standin import StandIn
+from src.tools import TOOLS
+def whole_pipeline(title):
+    verdicts = collections.Counter()
+    for run in [r for r in selection.planned("main", truth) if r.repeat == 1 and r.experiment in ids]:
+        v = harness.execute(run, StandIn(), truth, True)["verdict"]
+        verdicts[(v["trust"], tuple(v["labels"]))] += 1
+        print(run.experiment, title, v["trust"], v["labels"])
+    for k, n in verdicts.items(): print(title, n, k)
+whole_pipeline("with the check:")
+tool = TOOLS["other_events_check"]
+TOOLS["other_events_check"] = tool._replace(run=lambda *a, **k: tool.run(*a, **k) | {"flags": []})
+whole_pipeline("without the check:")
+config.DB_PATH = Path("data/experiments.duckdb"); copy.unlink()

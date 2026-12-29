@@ -1,0 +1,23 @@
+# The start page and the review page in headless Chrome, 2026-12-05: real app, tools, data and Firestore, a free stand-in model, local server. Written expectation beside each result.
+
+PASS   1 double click Start                                   | expected: 1 run, 1 opening line | actual: 1 POST, 1 opening line
+PASS   2 empty password, form check bypassed                  | expected: 401 sentence, no steps, button usable | actual: 'The reviewer password is missing or wrong.', 0 steps, usable=True
+PASS   3 hostile ids (markup, 10,000 characters)              | expected: fixed sentence, no request, no echo | actual: 'That is not an experiment id. Ids look like exp_0109.'; posts +0
+PASS   4 unknown experiment exp_9999                          | expected: 'No experiment with that id exists.', nothing started | actual: 'No experiment with that id exists.', nothing shown=True
+PASS   5 server killed mid-run                                | expected: unreachable sentence, steps kept, usable, no exception | actual: 'The server could not be reached. Nothing was published.', 6 steps, usable=True, 0 exceptions
+PASS   6 reload mid-run, then two new runs                    | expected: both start, no traceback | actual: statuses [200, 200], errors in log: 0
+PASS   7 three starts at once, 2 allowed                      | expected: 200, 200, one fixed 429 | actual: [200, 200, 429] ['Too many investigations are running. Try again in a few minutes.']
+PASS   8 hostile note and description at 320 px               | expected: literal text, no element, title kept, no sideways scroll | actual: title='Review an experiment report', injected=0, width [320, 320], shown=['Description: <b>bold</b> </p', 'Note of 2026-03-01: <img src', 'Note of 202
+PASS   9 unknown id; malformed ids                            | expected: 'No report...', no form; fixed 422 | actual: 'No report is waiting under that id.', form hidden=True; [(422, '{"error":"The request is not valid."}'), (422, '{"error":"The request is not valid."}
+PASS  10 two identical decisions at once                      | expected: one 200, one refusal, published once | actual: [200, 409] ['A decision for this report is already being processed.'] status=published
+PASS  11 stale report hash                                    | expected: 409 fixed sentence, nothing published | actual: 409 'The report you reviewed is not the current one. Reload the page.' status=pending
+PASS  12 'Correct' with no finding / healthy plus another     | expected: a plain sentence saying what to fix | actual: 'Choose at least one finding to correct to.' | '“Healthy result” cannot be combined with a problem. Choose one or the other.'
+PASS  13 correction note with newline and heading; 1,001 characters | expected: one line under Reviewer note; long one refused | actual: 200, lines holding the heading: ['Reviewer note: line one # Heading injected <b>x</b> **bold** end']; long: 422
+PASS  14 review holding only the report text                  | expected: report open, form shown, no error | actual: open=True, form=True, exceptions=0
+PASS  15 cross-site preflight; POST without the header        | expected: no permission headers; 401 | actual: 405, cors headers=[]; 401
+PASS  16 reload after approving                               | expected: Published, form hidden, password nowhere | actual: ['Published', True, False, 0, '', '']
+PASS  17 copy link when the clipboard refuses                 | expected: 'Could not copy', no exception | actual: 'Could not copy', exceptions=0
+PASS  18 ten wrong passwords, then the right one              | expected: 11th wrong refused by the lock; the right one runs | actual: ['The reviewer password is missing or wrong.', 'Too many wrong passwords. Try again later.']; right: ran=True, message=''
+PASS  19 leave mid-run after a real click                     | expected: asks, stay keeps the run, warning only while running, no question when | actual: warning=True, asked=['beforeunload'], run finished=True, warning hidden after=True, idle questions=0
+PASS  20 model service fails mid-run                          | expected: one final message, failed step listed, nothing by the form | actual: 'The AI service could not be reached. Nothing was published.'; by the form: ''; failed steps: 1
+20 of 20 as expected; failures: []

@@ -1,0 +1,21 @@
+$ python -m unittest discover -s tests -t .
+..INFO analyst.startup startup isolation: user=<name> uid=<uid> capabilities_effective=unavailable (no /proc here) no_new_privs=unavailable (no /proc here) code_folder_writable=YES database_writes=blocked database_file_access=blocked
+WARNING src.agent.recall memory write failed: TimeoutError
+INFO analyst.startup startup isolation: user=<name> uid=<uid> capabilities_effective=unavailable (no /proc here) no_new_privs=unavailable (no /proc here) code_folder_writable=YES database_writes=blocked database_file_access=blocked
+WARNING src.security.limits refused by a limit: starts per day
+WARNING src.security.limits refused by a limit: daily count unreadable (TimeoutError)
+WARNING src.security.limits refused by a limit: request size
+WARNING src.security.limits refused by a limit: request size
+WARNING src.security.limits refused by a limit: wrong passwords
+WARNING src.security.limits refused by a limit: starts per day
+WARNING src.security.limits refused by a limit: wrong passwords
+WARNING src.security.limits refused by a limit: request too slow
+INFO analyst.startup startup isolation: user=<name> uid=<uid> capabilities_effective=unavailable (no /proc here) no_new_privs=unavailable (no /proc here) code_folder_writable=YES database_writes=blocked database_file_access=blocked
+WARNING src.security.limits refused by a limit: running at once
+WARNING src.security.limits refused by a limit: starts per window
+.................
+----------------------------------------------------------------------
+Ran 19 tests in 5.582s
+
+OK
+[exit 0]

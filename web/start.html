@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Experiment Analyst</title>
+  <link rel="stylesheet" href="/app.css">
+</head>
+<body>
+  <main>
+    <h1>Experiment Analyst</h1>
+    <p>Checks whether an A/B test result can be trusted. It runs the checks, tells you what it found, and waits for your approval before anything is published.</p>
+
+    <form id="form" class="card">
+      <label>Experiment <input type="text" id="experiment" placeholder="exp_0109" autocomplete="off" required></label>
+      <p class="hint">Experiment ids look like exp_0109.</p>
+      <label>Reviewer password <input type="password" id="token" required autocomplete="off"></label>
+      <p id="message" class="error" role="alert"></p>
+      <p><button type="submit" id="start">Start the investigation</button></p>
+      <p class="hint">Usually takes under a minute and uses the AI service, so it needs the password.</p>
+    </form>
+
+    <section id="progress" class="card" hidden>
+      <p><strong id="progress-title"></strong> <span class="hint" id="count"></span></p>
+      <p class="hint" id="stay" hidden><strong>Keep this page open.</strong> Closing or reloading it stops the investigation.</p>
+      <ul id="live" class="live"></ul>
+    </section>
+
+    <section id="result" class="card" hidden>
+      <p id="linkbox" class="linkbox"></p>
+      <p class="hint" id="after"></p>
+      <p>
+        <button type="button" id="copy" class="secondary" hidden>Copy link</button>
+        <button type="button" id="again" class="secondary">Start another</button>
+      </p>
+      <details id="text-box" hidden>
+        <summary>Report text</summary>
+        <pre id="report-text"></pre>
+      </details>
+    </section>
+  </main>
+  <script src="/start.js"></script>
+</body>
+</html>

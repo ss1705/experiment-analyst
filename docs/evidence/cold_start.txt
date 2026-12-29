@@ -1,0 +1,24 @@
+# Cold starts of the deployed service, extracted from Cloud Logging exports (UTC).
+# time | revision | request: status, server latency, path   or   platform line
+
+12-02T18:03:15 analyst-00001-8zx | request 500 latency 0.0s GET /health
+12-02T18:03:20 analyst-00001-8zx | Starting new instance. Reason: AUTOSCALING - Instance started due to configured scaling factors (e.g. CPU utilization, request throughput, e
+12-02T18:03:36 analyst-00001-8zx | request 200 latency 0.1s GET /health
+12-02T18:03:51 analyst-00001-8zx | request 200 latency 0.0s GET /health
+12-02T18:03:51 analyst-00001-8zx | request 200 latency 0.0s GET /health
+12-02T18:03:51 analyst-00001-8zx | request 200 latency 0.0s GET /health
+
+12-02T18:21:12 analyst-00001-8zx | request 200 latency 34.3s GET /health
+12-02T18:21:12 analyst-00001-8zx | Starting new instance. Reason: AUTOSCALING - Instance started due to configured scaling factors (e.g. CPU utilization, request throughput, e
+12-02T18:21:47 analyst-00001-8zx | request 200 latency 39.1s POST /api/investigate
+
+12-03T22:31:28 analyst-00003-sfk | request 500 latency 0.0s GET /health
+12-03T22:31:34 analyst-00003-sfk | Starting new instance. Reason: AUTOSCALING - Instance started due to configured scaling factors (e.g. CPU utilization, request throughput, e
+12-03T22:31:48 analyst-00003-sfk | request 500 latency 0.0s GET /health
+12-03T22:32:08 analyst-00003-sfk | request 200 latency 0.1s GET /health
+12-03T22:32:15 analyst-00003-sfk | request 200 latency 0.0s GET /health
+
+12-03T22:50:30 analyst-00003-sfk | Starting new instance. Reason: AUTOSCALING - Instance started due to configured scaling factors (e.g. CPU utilization, request throughput, e
+12-03T22:50:48 analyst-00003-sfk | Default STARTUP TCP probe succeeded after 1 attempt for container "analyst-1" on port 8080.
+12-03T22:50:49 analyst-00003-sfk | request 200 latency 0.0s GET /health
+

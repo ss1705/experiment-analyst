@@ -1,0 +1,3 @@
+$ python -m evals.run_check
+35 of 35 checks passed
+[exit 0]

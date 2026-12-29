@@ -1,0 +1,40 @@
+"""The agent against plain code (evals/standin.py) on the final data, after the real runs. Free."""
+import json, os, sys; sys.path.insert(0, ".")
+from pathlib import Path
+from evals import harness, metrics, selection
+from evals.generate_experiments import TRUTH_PATH
+from evals.standin import StandIn
+truth = json.loads(TRUTH_PATH.read_text()); truth = truth.get("experiments", truth)
+if isinstance(truth, list): truth = {r.get("experiment_id", r.get("id")): r for r in truth}
+raw = json.loads(TRUTH_PATH.read_text())
+runs = [r for r in selection.planned("main", raw) if r.repeat == 1]
+out = Path("spikes/plain_code"); out.mkdir(exist_ok=True); rows = []
+for run in runs:
+    rec = harness.execute(run, StandIn(), raw, True)
+    (out / f"{run.experiment}.json").write_text(json.dumps(rec, default=str))
+    agent = json.load(open(f"evals/results/eval/main/{run.experiment}_r1_off.json"))
+    a = truth[run.experiment]
+    rows.append((run.experiment, a, metrics.score(rec, a), metrics.score(agent, a), rec, agent))
+def block(title, keep):
+    sel = [r for r in rows if keep(r[1])]
+    if not sel: return
+    print(f"\n{title} ({len(sel)})")
+    groups = {}
+    for r in sel: groups.setdefault(r[2]["group"], []).append(r)
+    print(f"{'group':34} {'plain':>7} {'agent':>7}")
+    for g, rs in list(groups.items()) + [("all healthy", [r for r in sel if not r[2]["defective"]]), ("all with a problem", [r for r in sel if r[2]["defective"]]), ("ALL", sel)]:
+        print(f"{g:34} {sum(bool(r[2]['correct']) for r in rs):>3}/{len(rs):<3} {sum(bool(r[3]['correct']) for r in rs):>3}/{len(rs):<3}")
+    for i, name in ((2, "plain"), (3, "agent")):
+        h = [r[i] for r in sel if not r[i]["defective"]]; d = [r[i] for r in sel if r[i]["defective"]]
+        err = [x["estimate_error"] for x in d if x["estimate_error"] is not None]
+        print(f"{name}: false alarms {sum(x['trust']=='not_trustworthy' for x in h)}/{len(h)} | problem called trustworthy {sum(x['trust']=='trustworthy' for x in d)}/{len(d)} | unplanted flags accepted {sum(r[i]['stray_accepted'] for r in sel)} | planted causes found {sum(x['found'] for x in d)}/{sum(x['planted'] for x in d)} | checks mean {sum(r[i]['checks'] for r in sel)/len(sel):.2f} | corrected estimate {len(err)} given, mean error {sum(err)/len(err):.4f}")
+reported = lambda a: a["set"] == "reported"
+block("reported", reported); block("adaptive", lambda a: a["set"] != "reported")
+print("\nwhere they differ (verdict or causes), and every miss by either:")
+for exp, a, p, g, rp, ra in rows:
+    vp, va = (rp["verdict"]["trust"], sorted(rp["verdict"]["labels"])), (ra["verdict"]["trust"], sorted(ra["verdict"]["labels"]))
+    if vp != va or not p["correct"] or not g["correct"]:
+        print(f"  {exp} planted {a['labels']} | plain {'ok ' if p['correct'] else 'X  '}{vp[1]} | agent {'ok ' if g['correct'] else 'X  '}{va[1]}" + ("" if vp == va else "   <-- differ"))
+same_checks = sum({(e['tool'], json.dumps(e['options'], sort_keys=True)) for e in rp['evidence']} == {(e['tool'], json.dumps(e['options'], sort_keys=True)) for e in ra['evidence']} for *_, rp, ra in rows)
+subset = sum({(e['tool'], json.dumps(e['options'], sort_keys=True)) for e in rp['evidence']} < {(e['tool'], json.dumps(e['options'], sort_keys=True)) for e in ra['evidence']} for *_, rp, ra in rows)
+print(f"\nsame set of checks: {same_checks}/{len(rows)}; agent ran everything plain code did plus more: {subset}/{len(rows)}")

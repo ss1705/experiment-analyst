@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Review an experiment report</title>
+  <link rel="stylesheet" href="/app.css">
+</head>
+<body>
+  <main>
+    <h1>Review an experiment report</h1>
+    <p><span id="status" class="status" role="status">Loading…</span></p>
+
+    <section id="content" hidden>
+      <div id="top" hidden>
+        <div id="banner" class="banner">
+          <div id="result" class="big"></div>
+          <div id="banner-text" class="why"></div>
+        </div>
+        <div id="numbers" class="numbers" hidden></div>
+        <div class="card">
+          <h2>Why</h2>
+          <ul id="reasons"></ul>
+          <p><strong>Next step:</strong> <span id="next"></span></p>
+        </div>
+        <div id="notes" class="card" hidden>
+          <h2>Notes attached to this experiment</h2>
+          <p id="flag" class="flag" hidden></p>
+          <p class="hint">Written by other people and untrusted. The agent never reads these notes directly: a separate reader with no tools turns them into a checked form.</p>
+          <ul id="raw-notes" class="untrusted"></ul>
+          <p><strong>What the agent was given instead</strong> (a form checked by code):</p>
+          <ul id="claims"></ul>
+        </div>
+      </div>
+
+      <form id="form" class="card" hidden>
+        <h2>Your decision</h2>
+        <div class="choices">
+          <label><input type="radio" name="decision" value="approve" required> <strong>Approve and publish</strong>
+            <small>The result above becomes the published report.</small></label>
+          <label><input type="radio" name="decision" value="correct"> <strong>Correct the findings, then publish</strong>
+            <small>Your findings replace the agent's. The agent's report is kept below yours.</small></label>
+          <label><input type="radio" name="decision" value="reject"> <strong>Reject</strong>
+            <small>Nothing is published or remembered.</small></label>
+        </div>
+        <fieldset id="correction" hidden>
+          <legend>Correct findings</legend>
+          <label><input type="checkbox" name="label" value="srm"> Broken split</label>
+          <label><input type="checkbox" name="label" value="logging_bug"> Logging bug</label>
+          <label><input type="checkbox" name="label" value="simpson"> User mix misleads</label>
+          <label><input type="checkbox" name="label" value="novelty"> Fading lift</label>
+          <label><input type="checkbox" name="label" value="genuine"> Healthy result</label>
+          <label>Note (published with the report, not remembered)
+            <textarea id="note" maxlength="1000" rows="3"></textarea></label>
+        </fieldset>
+        <label>Reviewer password <input type="password" id="token" required autocomplete="off"></label>
+        <p id="message" class="error" role="alert"></p>
+        <button type="submit">Send decision</button>
+      </form>
+
+      <div id="detail" hidden>
+        <h2>What the agent checked</h2>
+        <p class="hint">Every number is computed by code from the experiment data. The numbers in brackets are the ones used in the reasons and in the full report, so they read <span id="order"></span>.</p>
+        <div id="checks"></div>
+        <details class="card">
+          <summary id="steps-title">How the agent got there</summary>
+          <ol id="steps"></ol>
+          <p class="hint" id="effort"></p>
+        </details>
+      </div>
+
+      <details id="full">
+        <summary>Full report (this exact text is what gets published)</summary>
+        <pre id="report"></pre>
+      </details>
+    </section>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+# Free checks against the deployed service, revision analyst-00006-2wv, 2026-12-05. 11 pass; C1 to C3 (half-sent requests are cut off) fail on Cloud Run: see failure mode F13.
+
+PASS C0   /health 200 {"ok":true}
+FAIL C1   (no answer) after Nones 
+FAIL C2   (no answer) after Nones 
+FAIL C3   (no answer) after Nones 
+PASS C4   /health/ 404 location=None {"error":"There is nothing at that address."}
+PASS C4   /approve/00000000000 404 location=None {"error":"There is nothing at that address."}
+PASS C5   401 {"error":"The reviewer password is missing or wrong."}
+PASS C6   Host='a@evil.example/x?': HTTP/1.1 400 Bad Request (platform page)
+PASS C6   Host='<host>/x?': HTTP/1.1 400 Bad Request (platform page)
+PASS C6   Host='evil.example': HTTP/1.1 404 Not Found (platform page)
+PASS C7   422 {"error":"The request is not valid."}
+PASS C8   404 {"error":"No experiment with that id exists."}
+PASS C9   wrong: 9 x401 then 3 x429; right password after: 404 {"error":"No experiment with that id exists."}
+PASS C10  warning line=True, leave prompt=True, unknown review=404 {"error":"No report is waiting under that id."}

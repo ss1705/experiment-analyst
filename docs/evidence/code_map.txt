@@ -1,0 +1,3 @@
+$ python -m scripts.code_map --check
+README.md matches the code: 13 rows
+[exit 0]

@@ -1,0 +1,22 @@
+# Allowlist: nothing is uploaded unless it is named here, so a new file stays private by default.
+*
+!/Dockerfile
+!/main.py
+!/requirements.txt
+!/src/
+!/src/**
+!/web/
+!/web/**
+!/data/
+!/data/experiments.duckdb
+# Never, even inside a listed folder.
+__pycache__/
+*.pyc
+.DS_Store
+.env
+.env.*
+*.log
+*.pem
+*.key
+*credentials*.json
+service-account*.json

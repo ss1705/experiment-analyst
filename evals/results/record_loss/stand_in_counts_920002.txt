@@ -1,0 +1,33 @@
+seed 920002: 116 experiments; stand-in model; no paid calls
+
+30% of the new design's events lost at random (16)
+  with the check  TRUST 0, CANNOT TELL 16, DO NOT TRUST 0
+  without it      TRUST 16, CANNOT TELL 0, DO NOT TRUST 0
+
+30% of the old design's events lost at random (8)
+  with the check  TRUST 0, CANNOT TELL 7, DO NOT TRUST 1
+  without it      TRUST 7, CANNOT TELL 0, DO NOT TRUST 1
+
+70% loss on one platform or a few days (8)
+  with the check  TRUST 0, CANNOT TELL 0, DO NOT TRUST 8
+  without it      TRUST 7, CANNOT TELL 0, DO NOT TRUST 1
+  planted place located and logging bug named: 7 of 8
+
+healthy (32)
+  with the check  TRUST 16, CANNOT TELL 14, DO NOT TRUST 2 | correct 28
+  without it      TRUST 16, CANNOT TELL 14, DO NOT TRUST 2 | correct 28
+  the check raised its flag on 0 of 32
+
+real raise in both events, every user (8)
+  with the check  TRUST 1, CANNOT TELL 7, DO NOT TRUST 0
+  without it      TRUST 8, CANNOT TELL 0, DO NOT TRUST 0
+  wrongly called a logging bug: 0 of 8
+
+real raise in both events, one platform (4)
+  with the check  TRUST 0, CANNOT TELL 3, DO NOT TRUST 1
+  without it      TRUST 1, CANNOT TELL 3, DO NOT TRUST 0
+  wrongly called a logging bug: 1 of 4
+
+the four planted problem types and two-cause cases (40)
+  with the check  TRUST 1, CANNOT TELL 0, DO NOT TRUST 39 | correct 37
+  without it      TRUST 1, CANNOT TELL 0, DO NOT TRUST 39 | correct 37

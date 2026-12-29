@@ -1,0 +1,61 @@
+
+
+# Container checks, 2026-12-05, image built from the shipped Dockerfile (linux/amd64, Docker on a Mac)
+== build: exit 0
+== image size in bytes (docker image inspect)
+198519789
+== startup report, Docker defaults
+startup isolation: user=analyst uid=10001 capabilities_effective=none no_new_privs=0 code_folder_writable=no database_writes=blocked database_file_access=blocked
+== startup report, all capabilities dropped, read-only filesystem, no-new-privileges
+startup isolation: user=analyst uid=10001 capabilities_effective=none no_new_privs=1 code_folder_writable=no database_writes=blocked database_file_access=blocked
+== files under /app, their owners, and writes tried as the app user
+uid=10001(analyst) gid=999(analyst) groups=999(analyst)
+files under /app: 45
+owners:      45 root
+write refused: /app/x
+write refused: /app/data/x
+write refused: /app/main.py
+write refused: /app/data/experiments.duckdb
+answer key, tests, scripts, evals, .env present: 0
+== installed packages
+No broken requirements found.
+Python 3.11.18
+PRETTY_NAME="Debian GNU/Linux 12 (bookworm)"
+NAME="Debian GNU/Linux"
+VERSION_ID="12"
+12.15
+pinned in requirements.txt: 65; of them installed at the same version: 65
+installed but not pinned: 
+== unit tests inside the image, as the app user (tests, evals and scripts mounted read-only)
+----------------------------------------------------------------------
+Ran 19 tests in 10.107s
+
+OK
+== pages and refusals inside the image
+INFO analyst.startup startup isolation: user=analyst uid=10001 capabilities_effective=none no_new_privs=0 code_folder_writable=no database_writes=blocked database_file_access=blocked
+/                            200  cache=no-cache  csp=yes
+/health                      200  cache=no-cache  csp=yes  '{"ok":true}'
+/app.css                     200  cache=no-cache  csp=yes
+/app.js                      200  cache=no-cache  csp=yes
+/start.js                    200  cache=no-cache  csp=yes
+/approve/00000000000000000   200  cache=no-cache  csp=yes
+/api/approvals/00000000000   404  cache=no-store  csp=yes  '{"error":"No report is waiting under that id."'
+/nothing                     404  cache=no-cache  csp=yes  '{"error":"There is nothing at that address."}'
+/favicon.ico                 204  cache=no-cache  csp=yes  ''
+start without password: 401 {'error': 'The reviewer password is missing or wrong.'}
+a real tool on the real database, inside the container: ok
+== half-sent request inside the image
+-> server started: True
+-> slow body inside the container: HTTP/1.1 408 Request Timeout after 10.0s
+== every tool result, inside the image and on the development Mac
+Python 3.11.18
+x86_64
+124 experiments, 992 results, sha256 56bbb1f1941b839e errors 0
+Python 3.11.9
+arm64
+124 experiments, 992 results, sha256 56bbb1f1941b839e errors 0
+== secret scan of every file in the image, its history and configuration
+files in the image: 19140; /app files shape-scanned (database included): 45; .env values searched in every file: 5
+value matches anywhere in the image: 0; key-shape or private-detail matches in /app: 0 []
+matches in the build history: 0 []; in the image configuration: 0 []
+exit 0

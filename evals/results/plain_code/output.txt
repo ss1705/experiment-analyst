@@ -1,0 +1,39 @@
+
+reported (56)
+group                                plain   agent
+novelty                              8/8     8/8  
+two causes                           4/6     5/6  
+healthy, looks suspicious            3/4     3/4  
+simpson                              8/8     8/8  
+srm                                  8/8     8/8  
+healthy, no effect                   3/4     3/4  
+logging_bug                          8/8     7/8  
+healthy, real effect                 8/8     8/8  
+two causes, one hiding the other     2/2     2/2  
+all healthy                         14/16   14/16 
+all with a problem                  38/40   38/40 
+ALL                                 52/56   52/56 
+plain: false alarms 2/16 | problem called trustworthy 0/40 | unplanted flags accepted 2 | planted causes found 46/48 | checks mean 6.16 | corrected estimate 29 given, mean error 0.0568
+agent: false alarms 2/16 | problem called trustworthy 0/40 | unplanted flags accepted 3 | planted causes found 47/48 | checks mean 7.12 | corrected estimate 29 given, mean error 0.0507
+
+adaptive (3)
+group                                plain   agent
+simpson                              0/1     1/1  
+logging_bug                          0/1     1/1  
+novelty                              1/1     1/1  
+all healthy                          0/0     0/0  
+all with a problem                   1/3     3/3  
+ALL                                  1/3     3/3  
+plain: false alarms 0/0 | problem called trustworthy 0/3 | unplanted flags accepted 1 | planted causes found 4/5 | checks mean 8.33 | corrected estimate 3 given, mean error 0.0990
+agent: false alarms 0/0 | problem called trustworthy 0/3 | unplanted flags accepted 0 | planted causes found 5/5 | checks mean 9.00 | corrected estimate 3 given, mean error 0.0360
+
+where they differ (verdict or causes), and every miss by either:
+  exp_0057 planted ['genuine'] | plain X  ['simpson'] | agent X  ['simpson']
+  exp_0063 planted ['simpson', 'logging_bug'] | plain X  ['logging_bug'] | agent ok ['logging_bug', 'simpson']   <-- differ
+  exp_0064 planted ['genuine'] | plain X  ['novelty'] | agent X  ['novelty']
+  exp_0080 planted ['srm', 'simpson'] | plain X  ['srm'] | agent X  ['srm']
+  exp_0091 planted ['logging_bug'] | plain X  ['logging_bug', 'novelty'] | agent ok ['logging_bug']   <-- differ
+  exp_0110 planted ['simpson', 'logging_bug'] | plain X  ['logging_bug'] | agent ok ['logging_bug', 'simpson']   <-- differ
+  exp_0122 planted ['logging_bug'] | plain ok ['logging_bug'] | agent X  ['logging_bug', 'novelty']   <-- differ
+
+same set of checks: 32/59; agent ran everything plain code did plus more: 20/59

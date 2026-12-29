@@ -1,0 +1,54 @@
+# The deployed service, read on 2026-12-05 (UTC). Project id, address, accounts and IPs are left out.
+
+== serving revision: analyst-00006-2wv, 100% of traffic
+limits: cpu 1, memory 1Gi; request timeout 600 s; most instances 1; least instances 0 (not set); startup CPU boost true
+runs as service account: analyst-runtime
+  environment GCP_PROJECT_ID: plain setting (value not shown)
+  environment FIRESTORE_PREFIX: plain setting (value not shown)
+  environment LLM_MODEL: plain setting (value not shown)
+  environment DAILY_RUN_LIMIT: plain setting (value not shown)
+  environment PUBLIC_BASE_URL: plain setting (value not shown)
+  environment OPENAI_API_KEY: secret reference openai-api-key, version 1
+  environment REVIEWER_TOKEN: secret reference reviewer-token, version 1
+  environment RESTART_MARK: plain setting (value not shown)
+
+== access policies (no secret value is read)
+who may call the service: roles/run.invoker: allUsers
+project-level roles of the runtime account: roles/datastore.user
+secret openai-api-key: runtime account has roles/secretmanager.secretAccessor
+secret reviewer-token: runtime account has roles/secretmanager.secretAccessor
+secrets in the project: openai-api-key, reviewer-token
+
+== startup report from Cloud Logging
+2026-12-05T09:02:53 analyst-00006-2wv | startup isolation: user=analyst uid=10001 capabilities_effective=none no_new_privs=0 code_folder_writable=no database_writes=blocked database_file_access=blocked
+
+== scan of the service description, the revision and the newest log entries
+service: key shapes found 0; local secret values found 0 of 4 searched
+revision: key shapes found 0; local secret values found 0 of 4 searched
+logs: key shapes found 0; local secret values found 0 of 4 searched
+log entries scanned: 500
+The platform itself writes the deployer's account name into annotations and audit entries, visible to project members.
+
+== a review survives a new revision (request log lines)
+2026-12-02: review 7b62e4c2... was made on revision 00001, then opened and approved on revision 00002 (memory: saved).
+2026-12-02T18:23:02 analyst-00001-8zx | 200 GET /api/approvals/7b62e4c2ba9947da934c80ffe45097d3
+2026-12-02T18:23:44 analyst-00002-2n5 | new instance started
+2026-12-02T18:24:01 analyst-00002-2n5 | 200 GET /api/approvals/7b62e4c2ba9947da934c80ffe45097d3
+2026-12-02T18:24:02 analyst-00002-2n5 | 200 POST /api/approvals/7b62e4c2ba9947da934c80ffe45097d3/decision
+2026-12-02T18:24:03 analyst-00002-2n5 | 200 GET /api/approvals/7b62e4c2ba9947da934c80ffe45097d3
+The report of a later run (fee3d7ce..., exp_0049) reads: Similar past cases consulted: exp_0009 (srm), exp_0109 (logging_bug)
+
+2026-12-05: review 607e311b... was made on revision 00005 and read again on revision 00006, still waiting, same report hash.
+2026-12-05T00:56:20 analyst-00005-fl8 | 200 GET /api/approvals/607e311b847847f1b264495709e742d6
+2026-12-05T01:05:33 analyst-00005-fl8 | 200 GET /approve/607e311b847847f1b264495709e742d6
+2026-12-05T01:05:33 analyst-00005-fl8 | 200 GET /api/approvals/607e311b847847f1b264495709e742d6
+2026-12-05T01:05:45 analyst-00005-fl8 | 200 GET /approve/607e311b847847f1b264495709e742d6
+2026-12-05T01:05:45 analyst-00005-fl8 | 200 GET /api/approvals/607e311b847847f1b264495709e742d6
+2026-12-05T08:59:51 analyst-00005-fl8 | 200 GET /api/approvals/607e311b847847f1b264495709e742d6
+2026-12-05T09:02:52 analyst-00005-fl8 | 200 GET /api/approvals/607e311b847847f1b264495709e742d6
+2026-12-05T09:03:13 analyst-00006-2wv | 200 GET /api/approvals/607e311b847847f1b264495709e742d6
+client read: 2026-12-05T01:00:18 200 status: pending | report hash starts 6397ecf57689  (client clock, local time)
+client read: 2026-12-05T01:03:13 200 status: pending | report hash starts 6397ecf57689  (client clock, local time)
+
+== one real investigation on the deployed service (2026-12-05 UTC, gpt-5.5, exp_0091)
+effort shown on the review page: 10 checks on the data, 12 AI calls, 38,139 tokens, 57 seconds

@@ -1,0 +1,18 @@
+# 20 half-sent requests held against the deployed service for 11 minutes (2026-12-03 UTC). Times are what the client saw.
+
+before         health: 200 0.19s | review (Firestore): 404 0.23s | start, no password: 429 0.18s | start, right password, exp_9999: 404 0.14s
+opened 20 held requests
+at   5s (20 held) health: 200 0.11s | review (Firestore): 404 0.14s | start, no password: 429 0.11s | start, right password, exp_9999: 404 0.22s
+at  65s (20 held) health: 200 0.11s | review (Firestore): 404 0.28s | start, no password: 429 0.17s | start, right password, exp_9999: 404 0.13s
+at 125s (20 held) health: 200 0.12s | review (Firestore): 404 0.15s | start, no password: 429 0.13s | start, right password, exp_9999: 404 0.15s
+at 185s (20 held) health: 200 0.24s | review (Firestore): 404 0.19s | start, no password: 429 0.1s | start, right password, exp_9999: 404 0.42s
+at 245s (20 held) health: 200 0.13s | review (Firestore): 404 0.15s | start, no password: 401 0.1s | start, right password, exp_9999: 404 0.16s
+at 305s (20 held) health: 200 0.15s | review (Firestore): 404 0.18s | start, no password: 401 0.46s | start, right password, exp_9999: 404 0.52s
+at 365s (20 held) health: 200 0.14s | review (Firestore): 404 0.23s | start, no password: 401 0.1s | start, right password, exp_9999: 404 0.27s
+at 425s (20 held) health: 200 0.11s | review (Firestore): 404 0.15s | start, no password: 401 0.11s | start, right password, exp_9999: 404 0.14s
+at 485s (20 held) health: 200 0.1s | review (Firestore): 404 0.16s | start, no password: 401 0.16s | start, right password, exp_9999: 404 0.14s
+at 545s (20 held) health: 200 0.12s | review (Firestore): 404 0.47s | start, no password: 401 0.1s | start, right password, exp_9999: 404 0.15s
+at 605s (20 held) health: 200 0.16s | review (Firestore): 404 0.17s | start, no password: 401 0.1s | start, right password, exp_9999: 404 0.14s
+ended: {}
+still open after 660s: 20
+after closing  health: 200 0.13s | review (Firestore): 404 0.5s | start, no password: 401 0.1s | start, right password, exp_9999: 404 0.42s

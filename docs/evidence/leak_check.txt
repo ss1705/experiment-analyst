@@ -1,0 +1,10 @@
+$ python -m evals.check_leaks
+label words found in experiments.duckdb : none
+  start_day       p = 0.948
+  total_users     p = 0.004  <-- hints at the label
+  id_number       p = 0.025  <-- hints at the label
+  note_count      p = 0.977
+  primary_metric  p = 0.972
+  design_split    p = 0.918
+  description     p = 0.470
+[exit 1]

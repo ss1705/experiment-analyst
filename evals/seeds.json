@@ -1,0 +1,11 @@
+{
+ "kind": "final",
+ "reported": 416903,
+ "dev": 2000,
+ "history": 458982,
+ "ablation": 211047,
+ "edge": 5000,
+ "null": 767437,
+ "null_dev": 32000,
+ "adaptive": 689681
+}

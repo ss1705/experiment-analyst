@@ -1,0 +1,45 @@
+# Secrets and credentials
+.env
+.env.*
+!.env.example
+.gcloud/
+application_default_credentials.json
+service-account*.json
+*-credentials.json
+*.pem
+*.key
+
+# Private reference notes and scratch
+reference/
+spikes/
+scratch/
+tmp/
+
+# Evaluation data the agent must never read
+evals/ground_truth.json
+evals/results/raw/
+# rehearsals with a stand-in model are not results
+evals/results/standin/
+evals/results/standin_earlier/
+
+# Generated from the seeded generator
+data/*.duckdb
+
+# Python / tooling
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Logs and OS files
+*.log
+.DS_Store
+
+# Local working notes
+docs/PROGRESS.md
+docs/WAITING_FOR_ME.md
+
+# Built upload archives
+submission/

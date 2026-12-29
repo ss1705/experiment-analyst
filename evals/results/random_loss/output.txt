@@ -1,0 +1,54 @@
+exp_0004 cannot_tell -> treatment_lower | problem flags: none
+exp_0016 cannot_tell -> treatment_lower | problem flags: none
+exp_0021 cannot_tell -> treatment_lower | problem flags: none
+exp_0032 treatment_higher -> treatment_lower | problem flags: none
+exp_0048 treatment_higher -> treatment_lower | problem flags: none
+exp_0052 treatment_higher -> treatment_lower | problem flags: none
+exp_0053 treatment_higher -> treatment_lower | problem flags: none
+exp_0056 treatment_higher -> treatment_lower | problem flags: none
+exp_0057 cannot_tell -> treatment_lower | problem flags: none
+exp_0058 cannot_tell -> treatment_lower | problem flags: none
+exp_0059 cannot_tell -> treatment_lower | problem flags: none
+exp_0064 cannot_tell -> treatment_lower | problem flags: none
+exp_0066 cannot_tell -> treatment_lower | problem flags: none
+exp_0075 treatment_higher -> treatment_lower | problem flags: none
+exp_0084 treatment_higher -> cannot_tell | problem flags: none
+exp_0114 treatment_higher -> treatment_lower | problem flags: none
+8 cannot_tell -> treatment_lower nothing flagged
+7 treatment_higher -> treatment_lower nothing flagged
+1 treatment_higher -> cannot_tell nothing flagged
+exp_0004 with the check: inconclusive []
+exp_0016 with the check: inconclusive []
+exp_0021 with the check: inconclusive []
+exp_0032 with the check: inconclusive []
+exp_0048 with the check: inconclusive []
+exp_0052 with the check: inconclusive []
+exp_0053 with the check: inconclusive []
+exp_0056 with the check: inconclusive []
+exp_0057 with the check: inconclusive []
+exp_0058 with the check: inconclusive []
+exp_0059 with the check: inconclusive []
+exp_0064 with the check: inconclusive []
+exp_0066 with the check: inconclusive []
+exp_0075 with the check: inconclusive []
+exp_0084 with the check: inconclusive []
+exp_0114 with the check: inconclusive []
+with the check: 16 ('inconclusive', ())
+exp_0004 without the check: trustworthy ['genuine']
+exp_0016 without the check: trustworthy ['genuine']
+exp_0021 without the check: trustworthy ['genuine']
+exp_0032 without the check: trustworthy ['genuine']
+exp_0048 without the check: trustworthy ['genuine']
+exp_0052 without the check: trustworthy ['genuine']
+exp_0053 without the check: trustworthy ['genuine']
+exp_0056 without the check: trustworthy ['genuine']
+exp_0057 without the check: trustworthy ['genuine']
+exp_0058 without the check: trustworthy ['genuine']
+exp_0059 without the check: trustworthy ['genuine']
+exp_0064 without the check: trustworthy ['genuine']
+exp_0066 without the check: trustworthy ['genuine']
+exp_0075 without the check: trustworthy ['genuine']
+exp_0084 without the check: inconclusive []
+exp_0114 without the check: trustworthy ['genuine']
+without the check: 15 ('trustworthy', ('genuine',))
+without the check: 1 ('inconclusive', ())

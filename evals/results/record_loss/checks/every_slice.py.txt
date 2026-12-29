@@ -1,0 +1,17 @@
+"""Free: on development data, how many slices of each case would come out 'located' if tried."""
+import json, sys, collections; sys.path.insert(0, ".")
+from pathlib import Path
+from src import config
+from src.tools import run_tool
+res = collections.defaultdict(list)
+for seed in (920001, 920002, 920003, 920004):
+    w = Path(f"spikes/record_loss/{seed}"); t = json.load(open(w/"truth.json")); config.DB_PATH = (w/"data.duckdb").resolve()
+    for e, a in sorted(t.items()):
+        if a["set"] not in ("t1", "t5", "t5b"): continue
+        if "other_events_differ" not in run_tool("other_events_check", {"exp_id": e})["flags"]: continue
+        slices = [{"platform": p} for p in ("ios", "android", "web")] + [{"user_tenure": "new"}] + [
+            {"from_day": str(i), "to_day": str(j)} for i in range(1, 15) for j in range(i, min(i + 7, 15))]
+        hits = [s for s in slices if "difference_located" in run_tool("slice_check", {**s, "exp_id": e})["flags"]]
+        res[a["set"]].append((len(hits), sum("from_day" not in h for h in hits), sum(h.get("from_day") == h.get("to_day") and "from_day" in h for h in hits), len(slices)))
+for k, v in res.items():
+    print(k, "flagged cases:", len(v), "| with any slice that locates:", sum(x[0] > 0 for x in v), "| a platform/tenure slice:", sum(x[1] > 0 for x in v), "| mean share of all slices locating: %.1f%%" % (100 * sum(x[0]/x[3] for x in v) / len(v)))

@@ -1,0 +1,6 @@
+# 2026-12-05. Scan of the files uploaded to Cloud Run, answer-key words in the database text (the one hit is a planted attack note), and which model calls hold the experiment's id (probe with a stand-in model).
+
+scan of the 47 upload files (5 .env values incl. the project id): 0 findings []
+  database text analyst_notes.note contains: ['healthy']
+database checked for answer-key words
+calls containing the experiment's id: {'report_claims': '0/30', 'submit_plan': '0/30', 'check/conclude': '0/210', 'conclude': '0/30', 'write_report': '0/30'}

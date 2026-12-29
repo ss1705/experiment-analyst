@@ -1,0 +1,3 @@
+$ python -m evals.freeze --check
+matches the frozen state b5bfd5369c15
+[exit 0]
